@@ -1,0 +1,1 @@
+# Laboratory-assignment-No.-2-on-analytical-geometry-and-computer-graphics
