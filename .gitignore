@@ -1,0 +1,6 @@
+*.exe
+*.o
+/frames/
+/*.ppm
+/level1.mp4
+/level2.mp4

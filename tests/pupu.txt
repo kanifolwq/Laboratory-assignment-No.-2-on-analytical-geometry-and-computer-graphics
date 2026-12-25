@@ -1,0 +1,45 @@
+    Frame frame(2, 2);
+
+    frame.setPixel(0, 0, {255, 0, 0});
+    frame.setPixel(1, 0, {0, 255, 0});
+    frame.setPixel(0, 1, {0, 0, 255});
+    frame.setPixel(1, 1, {255, 255, 255});
+
+    if (frame.savePPM("test.ppm"))
+        std::cout << "Success";
+    else
+        std::cout << "Error";
+
+    return 0;
+
+
+
+    Frame frame(640, 640);
+
+    Color white = {255, 255, 255};
+
+    drawLine(frame, 100, 100, 500, 100, white);
+    drawLine(frame, 500, 100, 500, 500, white);
+    drawLine(frame, 500, 500, 100, 500, white);
+    drawLine(frame, 100, 500, 100, 100, white);
+
+    drawLine(frame, 100, 100, 500, 500, white);
+    drawLine(frame, 500, 100, 100, 500, white);
+
+    frame.savePPM("square.ppm");
+
+    return 0;
+
+
+
+    Frame frame(640, 640);
+
+    Color red = {255, 0, 0};
+    Color green = {0, 255, 0};
+
+    frame.putPixelIfCloser(100, 100, 0.8, red);
+    frame.putPixelIfCloser(100, 100, 0.2, green);
+
+    std::cout << frame.depthBuffer[
+        frame.index(100, 100)
+    ];

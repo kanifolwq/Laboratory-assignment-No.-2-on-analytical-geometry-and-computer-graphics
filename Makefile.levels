@@ -1,0 +1,21 @@
+CXX = g++
+CXXFLAGS = -std=c++17 -Isrc
+CORE = src/Frame.cpp src/FrameSize.cpp src/Line.cpp src/Ppm.cpp src/Vec.cpp \
+       src/Mat4.cpp src/Mesh.cpp src/Pipeline.cpp src/Rasterizer.cpp src/Renderer.cpp
+HEADERS = $(wildcard src/*.h)
+
+.PHONY: all test video
+all: levels12.exe
+
+levels12.exe: levels/main.cpp $(CORE) $(HEADERS)
+	$(CXX) $(CXXFLAGS) levels/main.cpp $(CORE) -o $@
+
+levels_test.exe: tests/check_levels.cpp $(CORE) $(HEADERS)
+	$(CXX) $(CXXFLAGS) tests/check_levels.cpp $(CORE) -o $@
+
+test: levels_test.exe
+	./levels_test.exe
+
+video:
+	ffmpeg -framerate 30 -start_number 0 -i frames/level1/frame_%04d.ppm -frames:v 120 -c:v libx264 -crf 15 -pix_fmt yuv420p level1.mp4
+	ffmpeg -framerate 30 -start_number 0 -i frames/level2/frame_%04d.ppm -frames:v 120 -c:v libx264 -crf 15 -pix_fmt yuv420p level2.mp4
